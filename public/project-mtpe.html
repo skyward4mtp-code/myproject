@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SKYWARD • Kỷ niệm 9 năm M-TP Entertainment</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/base.css">
+<style>
+    body { background:#0a0f18; color:#e6ecf5; }
+    .glass { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(10px); }
+    .chip { border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); }
+    .divider { border-color: rgba(255,255,255,0.12); }
+    .card:hover { transform: translateY(-4px); transition: .2s; }
+    #popup { backdrop-filter: blur(6px); }
+    #popupContent { max-height: 90vh; overflow-y: auto; }
+
+    /* ✅ Ảnh popup dạng vuông */
+    .popup-img{
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      display: block;
+      margin: 12px auto 16px;
+    }
+
+    /* =========================
+       ✅ BACK BUTTON (đẹp hơn)
+       ========================= */
+    .btn-back{
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 60;
+
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color: rgba(226,232,240,.96);
+
+      font-weight: 900;
+      letter-spacing: .2px;
+      box-shadow: 0 14px 34px rgba(0,0,0,.35);
+
+      transition: transform .18s ease, background .18s ease, border-color .18s ease, filter .18s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn-back:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.09);
+      border-color: rgba(147,197,253,.55);
+      filter: brightness(1.04);
+    }
+    .btn-back:active{ transform: translateY(0); }
+
+    .btn-back .icon{
+      width: 34px;
+      height: 34px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border-radius: 999px;
+
+      background: radial-gradient(circle at 30% 30%, rgba(59,130,246,.40), rgba(59,130,246,.12));
+      border: 1px solid rgba(59,130,246,.35);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.15);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    @media (max-width: 640px){
+      .btn-back{
+        top: 14px;
+        left: 14px;
+        padding: 9px 12px;
+      }
+      .btn-back .icon{ width: 32px; height: 32px; }
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/css/base.css">
+</head>
+
+<body class="pb-16" data-page-title="Kỷ niệm 9 năm M-TP Entertainment">
+    <div data-include="partials/topbar.html"></div>
+<!-- Hero -->
+  <section class="max-w-5xl mx-auto px-6 pt-10 pb-8">
+    <div class="glass rounded-2xl p-8 md:p-10 shadow reveal">
+      <p class="text-sm text-blue-200 opacity-90">SKYWARD PROJECT</p>
+      <h1 class="text-3xl md:text-4xl font-extrabold text-blue-300 mt-2 leading-tight">
+        🎉 KỶ NIỆM 9 NĂM THÀNH LẬP<br/>
+        M-TP ENTERTAINMENT 💙
+      </h1>
+
+      <p class="mt-4 opacity-85 leading-relaxed max-w-3xl">
+        Skyward xin gửi lời chúc mừng chân thành nhất đến <b>đại gia đình M-TP Entertainment</b>
+        với hành trình <b>9 năm không ngừng sáng tạo, cống hiến và lan tỏa tình yêu âm nhạc</b>.
+      </p>
+
+      <p class="mt-3 opacity-85 leading-relaxed max-w-3xl">
+        Nhân dịp đặc biệt này, Skyward rất vinh dự khi được Sky tin tưởng
+        để chuẩn bị những <b>món quà nhỏ thay lời tri ân</b> gửi đến công ty
+        và toàn thể ekip đã luôn đồng hành cùng Sơn Tùng M-TP.
+      </p>
+
+      <p class="mt-4 text-sm opacity-75">
+        From Skyward & Sky with love 💙
+      </p>
+    </div>
+  </section>
+
+  <hr class="divider my-8 max-w-5xl mx-auto"/>
+
+  <!-- Gifts -->
+  <section class="max-w-5xl mx-auto px-6 pb-10" id="gifts">
+    <h2 class="text-2xl font-bold text-blue-300">🎁 Những món quà tri ân</h2>
+    <p class="mt-2 opacity-80">
+      Mỗi món quà là một lời cảm ơn, một sự trân trọng và một tình cảm chân thành từ Sky dành cho M-TP Entertainment.
+    </p>
+
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- Gift 1 -->
+      <div class="card glass rounded-2xl p-6 reveal">
+        <div class="text-3xl">🍮</div>
+        <h3 class="mt-2 font-bold text-blue-200">Set trà chiều</h3>
+        <p class="mt-2 text-sm opacity-85">
+          Món quà nhỏ từ Skyward, gửi gắm lời chúc bình an và những khoảnh khắc thư giãn nhẹ nhàng.
+        </p>
+        <button onclick="openGift(1)" class="mt-4 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 font-semibold">
+          Xem chi tiết
+        </button>
+      </div>
+
+      <!-- Gift 2 -->
+      <div class="card glass rounded-2xl p-6 reveal">
+        <div class="text-3xl">🌸</div>
+        <h3 class="mt-2 font-bold text-blue-200">Chậu lan hồ điệp</h3>
+        <p class="mt-2 text-sm opacity-85">
+          Từ nhóm cộng đồng Skyward – biểu tượng cho sự phát triển bền vững và tinh tế.
+        </p>
+        <button onclick="openGift(2)" class="mt-4 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 font-semibold">
+          Xem chi tiết
+        </button>
+      </div>
+
+      <!-- Gift 3 -->
+      <div class="card glass rounded-2xl p-6 reveal">
+        <div class="text-3xl">🌼</div>
+        <h3 class="mt-2 font-bold text-blue-200">Khay hoa chữ M-TP</h3>
+        <p class="mt-2 text-sm opacity-85">
+          Món quà từ nhóm Sky Stationhead – thay lời chúc mừng và tri ân sâu sắc tới M-TP Entertainment.
+        </p>
+        <button onclick="openGift(3)" class="mt-4 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 font-semibold">
+          Xem chi tiết
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Note -->
+  <section class="max-w-5xl mx-auto px-6 pb-10">
+    <div class="glass rounded-2xl p-6 reveal">
+      <h3 class="font-bold text-blue-200 mb-2">📝 Lời nhắn từ Skyward</h3>
+      <p class="opacity-90 leading-relaxed">
+        Dù món quà được gửi đến muộn hơn dự kiến <b>2 ngày</b>,
+        Skyward hy vọng rằng vẫn có thể gửi trọn vẹn tấm lòng
+        và lời chúc chân thành nhất đến công ty cùng toàn thể ekip.
+      </p>
+      <p class="mt-3 opacity-90">
+        Chúc <b>M-TP Entertainment</b> sẽ luôn phát triển bền vững,
+        tỏa sáng rực rỡ và tiếp tục viết nên những dấu mốc đáng nhớ
+        trong chặng đường phía trước 💙
+      </p>
+    </div>
+  </section>
+
+  <!-- Transparency -->
+  <section class="max-w-5xl mx-auto px-6 pb-12">
+    <div class="glass rounded-2xl p-6 text-center reveal">
+      <h3 class="text-xl font-bold text-blue-300">🧾 Minh bạch & Sao kê</h3>
+      <p class="mt-2 opacity-85">
+        Skyward công khai sao kê để mọi Sky có thể theo dõi rõ ràng và minh bạch.
+      </p>
+      <a
+        href="https://docs.google.com/spreadsheets/d/1iBVBTMotxi27k57JUGZfsWIrE2e7NCf8nd2n11o57ao/edit?usp=drive_link"
+        target="_blank"
+        class="inline-block mt-4 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 font-semibold"
+      >
+        🔗 Xem sao kê chi tiết
+      </a>
+    </div>
+  </section>
+
+  <!-- Popup -->
+  <div id="popup" class="fixed inset-0 bg-black bg-opacity-70 hidden p-6">
+    <div id="popupContent" class="max-w-2xl mx-auto bg-gray-900 p-8 rounded-2xl shadow-xl border border-gray-700"></div>
+  </div>
+
+  <footer class="max-w-5xl mx-auto px-6 pt-8 text-center text-xs opacity-60">
+    💙 From Skyward & Sky with love • Vì bầu trời, từ bầu trời — SKYWARD
+  </footer>
+
+  <script>
+    const gifts = {
+      1: {
+        title: "🍮 Set trà chiều từ Skyward",
+        subtitle: "Quà tặng preview trước thềm Y-FEST 2025",
+        image: "images/mtpe/1.jpg",
+        content: `
+          <p>
+            Set trà chiều được Skyward chuẩn bị như một lời chúc
+            nhẹ nhàng và ấm áp, mong rằng sẽ mang đến cho ekip
+            những khoảnh khắc thư giãn giữa lịch trình bận rộn.
+          </p>
+        `
+      },
+      2: {
+        title: "🌸 Chậu lan hồ điệp",
+        image: "images/mtpe/2.jpg",
+        content: `
+          <p>
+            Chậu lan hồ điệp từ nhóm cộng đồng Skyward mang ý nghĩa
+            của sự phát triển bền vững, tinh tế và lâu dài –
+            cũng như hành trình 9 năm của M-TP Entertainment.
+          </p>
+        `
+      },
+      3: {
+        title: "🌼 Khay hoa chữ M-TP",
+        image: "images/mtpe/3.jpg",
+        content: `
+          <p>
+            Khay hoa chữ M-TP từ nhóm Sky Stationhead là lời chúc mừng
+            trực tiếp gửi đến công ty, thể hiện niềm tự hào và tình cảm
+            của Sky dành cho đại gia đình M-TP Entertainment.
+          </p>
+        `
+      }
+    };
+
+    function openGift(id) {
+      const p = document.getElementById("popup");
+      const c = document.getElementById("popupContent");
+      const g = gifts[id];
+
+      const imgHtml = (g.image && g.image.trim())
+        ? `<img class="popup-img" src="${g.image}" alt="${g.title}">`
+        : ``;
+
+      const subHtml = (g.subtitle && g.subtitle.trim())
+        ? `<p class="text-sm text-blue-200 opacity-80 -mt-2 mb-4">${g.subtitle}</p>`
+        : ``;
+
+      c.innerHTML = `
+        <button onclick="closeGift()" class="float-right text-sm px-3 py-1 bg-gray-800 rounded-full hover:bg-gray-700">✕ Đóng</button>
+        <h2 class="text-2xl font-bold text-blue-300 mb-2">${g.title}</h2>
+        ${subHtml}
+        ${imgHtml}
+        <div class="opacity-90 leading-relaxed">${g.content}</div>
+        <p class="mt-6 text-sm opacity-60">From Skyward & Sky with love 💙</p>
+      `;
+      p.classList.remove("hidden");
+    }
+
+    function closeGift() {
+      document.getElementById("popup").classList.add("hidden");
+    }
+  </script>
+  <div data-include="partials/footer.html"></div>
+  <script src="assets/js/include.js"></script>
+  <script src="/assets/js/ui.js"></script>
+</body>
+</html>

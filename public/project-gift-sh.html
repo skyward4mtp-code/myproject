@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>SKYWARD • Giveaway Skylight cho Sky tham gia stream</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/base.css">
+<style>
+    body{
+      background: radial-gradient(1200px 700px at 20% -10%, rgba(59,130,246,.25), transparent 55%),
+                  radial-gradient(900px 600px at 90% 10%, rgba(34,197,94,.10), transparent 55%),
+                  radial-gradient(900px 650px at 60% 110%, rgba(168,85,247,.10), transparent 60%),
+                  #0a0f18;
+      color:#e6ecf5;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+
+    .wrap{ max-width: 1024px; margin: 0 auto; }
+
+    /* ✅ topbar sticky (gọn + sang) */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(10,15,24,.86), rgba(10,15,24,.34));
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    /* ✅ back button đẹp gọn */
+    .btn-back{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      color: rgba(191,219,254,.95);
+      font-weight: 800;
+      letter-spacing: .2px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.25);
+      transition: transform .18s ease, background .18s ease, border-color .18s ease, filter .18s ease;
+    }
+    .btn-back:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.08);
+      border-color: rgba(147,197,253,.45);
+      filter: brightness(1.03);
+    }
+    .btn-back:active{ transform: translateY(0); }
+    .btn-back .icon{
+      width: 34px; height: 34px;
+      display:inline-flex; align-items:center; justify-content:center;
+      border-radius: 999px;
+      background: rgba(59,130,246,.18);
+      border: 1px solid rgba(59,130,246,.25);
+      font-weight: 900;
+    }
+
+    /* glass */
+    .glass{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+
+    .chip{
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .divider{
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent);
+    }
+
+    /* hero title gradient */
+    .title-grad{
+      background: linear-gradient(90deg, #bfdbfe, #93c5fd, #a5b4fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* CTA buttons */
+    .btn-primary{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(37,99,235,.95), rgba(59,130,246,.95));
+      border: 1px solid rgba(147,197,253,.35);
+      box-shadow: 0 18px 44px rgba(37,99,235,.25);
+      font-weight: 900;
+      color: #eef6ff;
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .btn-primary:hover{ transform: translateY(-1px); filter: brightness(1.04); }
+
+    .btn-ghost{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      font-weight: 900;
+      color: rgba(230,236,245,.92);
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .btn-ghost:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.07);
+      border-color: rgba(255,255,255,.18);
+    }
+
+    /* section headings */
+    .sec-title{
+      font-size: 22px;
+      font-weight: 900;
+      color: rgba(191,219,254,.96);
+      letter-spacing: .2px;
+    }
+
+    /* cards hover */
+    .hover-lift{
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .hover-lift:hover{
+      transform: translateY(-3px);
+      border-color: rgba(147,197,253,.35);
+    }
+
+    /* tiny text */
+    .muted{ color: rgba(230,236,245,.72); }
+  </style>
+  <link rel="stylesheet" href="/assets/css/base.css">
+</head>
+
+<body class="min-h-screen" data-page-title="Giveaway Skylight cho Sky tham gia stream">
+
+    <div data-include="partials/topbar.html"></div>
+<!-- ✅ TOPBAR: nút về trang chính đẹp + gắn link bài đăng -->
+</div>
+
+  <!-- Hero -->
+  <section class="wrap px-4 pt-10 pb-10">
+    <div class="glass rounded-3xl p-8 md:p-10 reveal">
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <p class="text-sm text-blue-200 opacity-90 font-bold tracking-wide">SKYWARD PROJECT</p>
+          <h1 class="text-3xl md:text-5xl font-extrabold mt-2 leading-tight title-grad">
+            GIVEAWAY 10 CHIẾC SKYLIGHT<br class="hidden md:block"/>
+            CHO SKY THAM GIA STREAM NHẠC TRÊN STATIONHEAD 🎧
+          </h1>
+        </div>
+
+        <a id="postLinkHero" href="#" target="_blank" rel="noopener" class="btn-ghost">
+          🔗 Mở bài đăng
+        </a>
+      </div>
+
+      <p class="mt-4 text-base md:text-lg opacity-90 leading-relaxed max-w-3xl">
+        Sky ơi, cùng nhau stream nhạc cho <b>Sơn Tùng M-TP</b> nha ❤️‍🔥
+        Chỉ cần mở Stationhead và nghe nhạc đều đặn đã là một cách yêu thương và ủng hộ Tùng thật đẹp rồi 💯
+      </p>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="chip rounded-2xl p-4 hover-lift">
+          <div class="text-sm opacity-75">Bắt đầu</div>
+          <div class="text-xl font-extrabold text-white">15/10/2025</div>
+        </div>
+        <div class="chip rounded-2xl p-4 hover-lift">
+          <div class="text-sm opacity-75">Thời gian tích lũy</div>
+          <div class="text-xl font-extrabold text-white">6 tháng</div>
+        </div>
+        <div class="chip rounded-2xl p-4 hover-lift">
+          <div class="text-sm opacity-75">Đối tượng</div>
+          <div class="text-xl font-extrabold text-white">Sky stream Stationhead</div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <a id="registerLinkTop" href="#register" class="btn-primary">
+          ✅ Đăng ký tham gia
+        </a>
+        <a href="#rules" class="btn-ghost">
+          📜 Xem thể lệ
+        </a>
+      </div>
+
+      <p class="mt-4 text-sm muted">
+        * Thể lệ có thể được cập nhật bổ sung theo thông báo mới nhất từ SKYWARD.
+      </p>
+    </div>
+  </section>
+
+  <!-- Progress 6 tháng -->
+  <section class="wrap px-4 pb-8">
+    <div class="glass rounded-3xl p-6 reveal">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-extrabold text-blue-200">📊 Tiến độ dự án (6 tháng)</h3>
+        <span id="progressLabel" class="text-sm muted"></span>
+      </div>
+
+      <div class="w-full bg-gray-700 bg-opacity-40 rounded-full h-3 overflow-hidden">
+        <div id="progressBar" class="h-3 bg-blue-500 rounded-full transition-all duration-700" style="width:0%"></div>
+      </div>
+
+      <p id="progressText" class="mt-3 text-sm muted"></p>
+    </div>
+  </section>
+
+  <!-- Sponsor note -->
+  <section class="wrap px-4 pb-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="glass rounded-3xl p-6 hover-lift reveal">
+        <h2 class="text-xl font-extrabold text-blue-200">💙 Hỗ trợ Spotify Premium</h2>
+        <p class="mt-2 opacity-90 leading-relaxed">
+          Hiện có một bạn Sky <b>giấu tên</b> hỗ trợ <b>20 tài khoản Spotify Premium miễn phí mỗi tháng</b>
+          cho các bạn muốn treo máy stream mà chưa có kinh phí.
+        </p>
+        <p class="mt-2 text-sm muted">
+          Nếu bạn chưa có điều kiện đăng ký Premium nhưng vẫn muốn góp sức, chỉ cần đăng ký tham gia và treo đều acc mỗi ngày —
+          phần còn lại đã có bạn ấy lo 💙
+        </p>
+      </div>
+
+      <div class="glass rounded-3xl p-6 hover-lift reveal">
+        <h2 class="text-xl font-extrabold text-blue-200">✨ Đặc biệt</h2>
+        <ul class="mt-2 space-y-2 opacity-90">
+          <li>🌥️ 5 Skylight từ bạn Sky giấu tên</li>
+          <li>🌥️ 5 Skylight từ supporters của Skyward</li>
+          <li>🧢 Thêm 5 mũ <b>Be The Sky</b> từ một bạn Sky khác đóng góp</li>
+        </ul>
+        <p class="mt-2 text-sm muted">
+          Tất cả dành tặng cho những Sky nhiệt huyết nhất, có lượt stream liên tục & tổng lượt stream cao trong thời gian diễn ra sự kiện 💙
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap px-4"><div class="divider my-10"></div></div>
+
+  <!-- Rewards -->
+  <section class="wrap px-4 pb-8" id="rewards">
+    <h2 class="sec-title">🎁 Phần thưởng</h2>
+    <p class="mt-2 opacity-85 max-w-3xl">
+      Quà tặng mang tính động viên – còn “giải thưởng thật” chính là thành tích chung mà chúng ta cùng nhau tạo ra vì Tùng 💙
+    </p>
+
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="glass rounded-3xl p-6 hover-lift reveal">
+        <div class="text-sm opacity-75">Top 5 stream cao nhất</div>
+        <div class="text-2xl font-extrabold text-white mt-1">⛅ 5 Skylight</div>
+        <div class="mt-3 text-sm muted">Trao sau 6 tháng (xếp hạng theo số liệu stream từ cao xuống thấp).</div>
+      </div>
+
+      <div class="glass rounded-3xl p-6 hover-lift reveal">
+        <div class="text-sm opacity-75">3 bạn tiếp theo</div>
+        <div class="text-2xl font-extrabold text-white mt-1">🧢 3 Mũ Be The Sky</div>
+        <div class="mt-3 text-sm muted">Tính theo số liệu stream tổng, xếp sau top 5.</div>
+      </div>
+
+      <div class="glass rounded-3xl p-6 hover-lift reveal">
+        <div class="text-sm opacity-75">Mỗi tháng</div>
+        <div class="text-2xl font-extrabold text-white mt-1">🎀 Quà động viên</div>
+        <div class="mt-3 text-sm muted">
+          03 bạn có số stream cao nhất mỗi tháng nhận quà: tag cầm tay, card bo góc… (cập nhật theo từng đợt).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leaderboard -->
+  <section class="wrap px-4 pb-10" id="leaderboard">
+    <h2 class="sec-title">🏆 Leaderboard Stream (Preview)</h2>
+    <p class="mt-2 muted">
+      Bảng xếp hạng tạm thời – số liệu chính thức sẽ được công bố khi tổng kết dự án.
+    </p>
+
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="glass rounded-3xl p-6 hover-lift reveal">
+        <h3 class="font-extrabold text-blue-200 mb-3">⛅ Top 5 – Skylight</h3>
+        <ul class="space-y-2 text-sm">
+          <li>🥇 #1 — Đang cập nhật</li>
+          <li>🥈 #2 — Đang cập nhật</li>
+          <li>🥉 #3 — Đang cập nhật</li>
+          <li>🎖️ #4 — Đang cập nhật</li>
+          <li>🎖️ #5 — Đang cập nhật</li>
+        </ul>
+      </div>
+
+      <div class="glass rounded-3xl p-6 hover-lift reveal">
+        <h3 class="font-extrabold text-blue-200 mb-3">🧢 Top tiếp theo – Be The Sky</h3>
+        <ul class="space-y-2 text-sm">
+          <li>#6 — Đang cập nhật</li>
+          <li>#7 — Đang cập nhật</li>
+          <li>#8 — Đang cập nhật</li>
+        </ul>
+        <p class="mt-3 text-xs muted">
+          * Xếp hạng dựa trên tổng số lượt stream hợp lệ trong suốt 6 tháng.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rules -->
+  <section class="wrap px-4 pb-10" id="rules">
+    <h2 class="sec-title">📜 Thể lệ minigame “Stream nhạc tặng bé mây” 🌥️</h2>
+
+    <div class="mt-6 glass rounded-3xl p-6 reveal">
+      <ul class="space-y-3 opacity-90 leading-relaxed">
+        <li class="flex gap-3"><span class="text-lg">✅</span>
+          <span><b>Trả thưởng sau 6 tháng</b> stream; danh sách dựa trên số liệu stream cụ thể từ cao xuống thấp.</span>
+        </li>
+        <li class="flex gap-3"><span class="text-lg">✅</span>
+          <span><b>Nhiều tài khoản Stationhead được cộng dồn</b> (tổng stream tính theo account/nhóm account theo hướng dẫn).</span>
+        </li>
+        <li class="flex gap-3"><span class="text-lg">✅</span>
+          <span><b>Số stream hợp lệ:</b> chia trung bình <b>không quá 360 total/ngày</b>.</span>
+        </li>
+        <li class="flex gap-3"><span class="text-lg">🗓️</span>
+          <span><b>Thời gian bắt đầu:</b> 15/10/2025.</span>
+        </li>
+      </ul>
+
+      <div class="mt-5 p-4 rounded-2xl chip text-sm opacity-90">
+        💙 Mỗi lượt stream của bạn đều góp phần vào thành tích chung. Vì mọi điều chúng ta làm đều là vì Tùng nhaa.
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="wrap px-4 pb-10" id="timeline">
+    <h2 class="sec-title">🧭 Timeline</h2>
+
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="glass rounded-3xl p-6 hover-lift reveal">
+        <div class="text-sm opacity-75">Giai đoạn 1</div>
+        <div class="text-lg font-extrabold mt-1">Khởi động</div>
+        <div class="mt-2 text-sm muted">Từ 15/10/2025: bắt đầu stream và ghi nhận số liệu.</div>
+      </div>
+
+      <div class="glass rounded-3xl p-6 hover-lift reveal">
+        <div class="text-sm opacity-75">Giai đoạn 2</div>
+        <div class="text-lg font-extrabold mt-1">Duy trì</div>
+        <div class="mt-2 text-sm muted">Stream đều đặn mỗi ngày. Có thể cộng dồn nhiều account theo hướng dẫn.</div>
+      </div>
+
+      <div class="glass rounded-3xl p-6 hover-lift reveal">
+        <div class="text-sm opacity-75">Giai đoạn 3</div>
+        <div class="text-lg font-extrabold mt-1">Tổng kết</div>
+        <div class="mt-2 text-sm muted">Sau 6 tháng: chốt số liệu và công bố danh sách nhận quà.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="wrap px-4 pb-12" id="faq">
+    <h2 class="sec-title">❓ FAQ</h2>
+
+    <div class="mt-6 space-y-3">
+      <details class="glass rounded-3xl p-5 hover-lift reveal">
+        <summary class="cursor-pointer font-extrabold">Mình chưa có Spotify Premium thì tham gia được không?</summary>
+        <p class="mt-2 opacity-90">
+          Được nha 💙 Nếu bạn muốn treo máy stream mà chưa có kinh phí, có bạn Sky giấu tên hỗ trợ 20 tài khoản Premium miễn phí mỗi tháng.
+          Bạn chỉ cần đăng ký tham gia và treo đều acc mỗi ngày.
+        </p>
+      </details>
+
+      <details class="glass rounded-3xl p-5 hover-lift reveal">
+        <summary class="cursor-pointer font-extrabold">Nhiều tài khoản Stationhead cộng dồn là sao?</summary>
+        <p class="mt-2 opacity-90">
+          Nghĩa là bạn có thể dùng nhiều account (theo hướng dẫn) và tổng stream sẽ được cộng vào một người tham gia khi team check số liệu.
+        </p>
+      </details>
+
+      <details class="glass rounded-3xl p-5 hover-lift reveal">
+        <summary class="cursor-pointer font-extrabold">“Trung bình không quá 360 total/ngày” nghĩa là gì?</summary>
+        <p class="mt-2 opacity-90">
+          Đây là tiêu chí để tính stream hợp lệ, nhằm đảm bảo số liệu “đẹp” và bền vững. Team sẽ dựa theo số liệu tổng/ ngày để đối chiếu.
+        </p>
+      </details>
+
+      <details class="glass rounded-3xl p-5 hover-lift reveal">
+        <summary class="cursor-pointer font-extrabold">Bao giờ có link đăng ký?</summary>
+        <p class="mt-2 opacity-90">
+          Link đăng ký sẽ được đăng trong comment / bài viết chính thức của chương trình. Khi có link, bạn chỉ cần dán vào nút “Đăng ký tham gia”.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Register CTA -->
+  <section class="wrap px-4 pb-14" id="register">
+    <div class="glass rounded-3xl p-8 text-center reveal">
+      <h2 class="text-2xl font-extrabold text-blue-300">✅ Tham gia ngay</h2>
+      <p class="mt-2 opacity-90 max-w-2xl mx-auto">
+        Chúng mình biết đây chỉ là những phần quà nhỏ mang tính động viên thôi —
+        còn lại vẫn là tình yêu thương lớn lao và chân thành của mọi người dành cho Tùng.
+        Cảm ơn vì đã, đang và sẽ ở đây yêu thương tấm thân nhỏ bé đó nhé!
+      </p>
+
+      <div class="mt-6 flex flex-col sm:flex-row justify-center gap-3">
+        <a id="registerLinkBottom" href="#" target="_blank" rel="noopener" class="btn-primary">
+          🔗 Link đăng ký (dán link vào đây)
+        </a>
+        <a href="#rules" class="btn-ghost">
+          📜 Đọc thể lệ trước
+        </a>
+      </div>
+
+      <p class="mt-4 text-sm opacity-75">MÃI NHƯ NGÀY HÔM QUA 🩵</p>
+
+      <div class="mt-6 flex justify-center">
+        <a id="postLinkBottom" href="#" target="_blank" rel="noopener" class="btn-ghost">
+          🔗 Xem bài đăng chương trình
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- bottom back button -->
+  <div class="wrap px-4 pb-8 flex justify-center">
+  </div>
+
+  <!-- Footer -->
+  <footer class="wrap px-4 pb-10 text-center text-xs opacity-60">
+    Vì bầu trời, từ bầu trời — SKYWARD 💙
+  </footer>
+
+  <script>
+    // =========================
+    // ✅ DÁN LINK BÀI ĐĂNG Ở ĐÂY
+    // =========================
+    const POST_URL = "https://www.facebook.com/share/xxxxxxxxxx/"; // <-- đổi link bài đăng thật
+
+    // =========================
+    // ✅ LINK ĐĂNG KÝ (nếu có)
+    // =========================
+    const REGISTER_URL = "https://docs.google.com/.../viewform"; // <-- đổi link form thật (hoặc để "#" nếu chưa có)
+
+    // gắn link bài đăng vào các nút
+    const postTop = document.getElementById("postLinkTop");
+    const postHero = document.getElementById("postLinkHero");
+    const postBottom = document.getElementById("postLinkBottom");
+
+    [postTop, postHero, postBottom].forEach(el => {
+      if (!el) return;
+      if (POST_URL && POST_URL !== "#") {
+        el.href = POST_URL;
+        el.classList.remove("hidden");
+      } else {
+        el.classList.add("hidden");
+      }
+    });
+
+    // gắn link đăng ký
+    const topBtn = document.getElementById("registerLinkTop");
+    const bottomBtn = document.getElementById("registerLinkBottom");
+
+    if (REGISTER_URL && REGISTER_URL !== "#") {
+      topBtn.href = REGISTER_URL;
+      topBtn.target = "_blank";
+
+      bottomBtn.href = REGISTER_URL;
+      bottomBtn.target = "_blank";
+      bottomBtn.textContent = "🔗 Mở link đăng ký";
+    } else {
+      // Nếu chưa có link, bấm sẽ scroll xuống khu vực register
+      topBtn.href = "#register";
+    }
+
+    // =========================
+    // PROGRESS BAR 6 THÁNG
+    // =========================
+    (function () {
+      const START_DATE = new Date("2025-10-15T00:00:00");
+      const TOTAL_MONTHS = 6;
+      const now = new Date();
+
+      const progressLabel = document.getElementById("progressLabel");
+      const progressBar = document.getElementById("progressBar");
+      const progressText = document.getElementById("progressText");
+
+      if (!progressLabel || !progressBar || !progressText) return;
+
+      let monthsPassed = Math.floor(
+        (now.getFullYear() - START_DATE.getFullYear()) * 12 +
+        (now.getMonth() - START_DATE.getMonth())
+      );
+
+      if (now < START_DATE) monthsPassed = 0;
+      if (monthsPassed > TOTAL_MONTHS) monthsPassed = TOTAL_MONTHS;
+
+      const percent = Math.round((monthsPassed / TOTAL_MONTHS) * 100);
+
+      progressBar.style.width = percent + "%";
+      progressLabel.textContent = `Tháng ${monthsPassed} / ${TOTAL_MONTHS}`;
+
+      if (monthsPassed === 0) {
+        progressText.textContent = "⏳ Dự án sắp bắt đầu. Cùng chuẩn bị tinh thần stream nhé!";
+      } else if (monthsPassed < TOTAL_MONTHS) {
+        progressText.textContent = `🔥 Dự án đang diễn ra. Bạn đang ở tháng ${monthsPassed}/${TOTAL_MONTHS} của hành trình.`;
+      } else {
+        progressText.textContent = "✅ Đã hoàn thành giai đoạn stream. Chuẩn bị tổng kết & trao quà.";
+      }
+    })();
+
+    // =========================
+    // PROJECT STATUS BADGE
+    // =========================
+    (function () {
+      const START_DATE = new Date("2025-10-15T00:00:00");
+      const END_DATE = new Date("2026-04-15T00:00:00"); // +6 tháng
+
+      const badge = document.getElementById("projectStatusBadge");
+      if (!badge) return;
+
+      const now = new Date();
+
+      let status = "";
+      let classes = "";
+
+      if (now < START_DATE) {
+        status = "⏳ Sắp bắt đầu";
+        classes = "bg-gray-500 bg-opacity-20 border border-gray-400 text-gray-200";
+      } else if (now >= START_DATE && now <= END_DATE) {
+        status = "🟢 Đang thực hiện";
+        classes = "bg-green-500 bg-opacity-20 border border-green-400 text-green-200";
+      } else {
+        status = "🟡 Đang tổng kết";
+        classes = "bg-yellow-500 bg-opacity-20 border border-yellow-400 text-yellow-200";
+      }
+
+      badge.textContent = status;
+      badge.className = "px-3 py-1 rounded-full text-xs font-semibold " + classes;
+    })();
+  </script>
+  <div data-include="partials/footer.html"></div>
+  <script src="assets/js/include.js"></script>
+  <script src="/assets/js/ui.js"></script>
+</body>
+</html>
